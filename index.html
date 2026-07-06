@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily V-Football Predictions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+
+    <header class="bg-green-600 text-white p-6 shadow-md text-center">
+        <h1 class="text-3xl font-bold">My V-Football Tips</h1>
+        <p class="text-sm mt-2 opacity-90">Daily SportyBet Virtual Football Predictions</p>
+    </header>
+
+    <main class="max-w-md mx-auto mt-8 p-4">
+        
+        <div class="bg-white rounded-lg shadow p-4 mb-6 text-center border-t-4 border-green-500">
+            <h2 class="text-lg font-semibold text-gray-700">Recent Accuracy</h2>
+            <p class="text-3xl font-bold text-green-600 mt-1">85%</p>
+            <p class="text-xs text-gray-500">Last 7 Days</p>
+        </div>
+
+        <h2 class="text-xl font-bold mb-4 text-gray-800">Today's Predictions</h2>
+
+        <div id="prediction-feed" class="space-y-4">
+            </div>
+
+    </main>
+
+    <script>
+        // You update this section daily with your new predictions
+        const dailyPredictions = [
+            {
+                league: "V-England",
+                match: "London Blues vs Manchester Red",
+                market: "Over 1.5 Goals",
+                odds: "1.35",
+                status: "Won" // Can be "Pending", "Won", or "Lost"
+            },
+            {
+                league: "V-Spain",
+                match: "Madrid White vs Catalan",
+                market: "Home Win (1)",
+                odds: "1.80",
+                status: "Pending"
+            },
+            {
+                league: "V-Italy",
+                match: "Milan vs Turin",
+                market: "GG (Both Teams to Score)",
+                odds: "2.10",
+                status: "Pending"
+            }
+        ];
+
+        const feedContainer = document.getElementById('prediction-feed');
+
+        dailyPredictions.forEach(tip => {
+            // Determine status color
+            let statusColor = "bg-yellow-100 text-yellow-800";
+            if (tip.status === "Won") statusColor = "bg-green-100 text-green-800";
+            if (tip.status === "Lost") statusColor = "bg-red-100 text-red-800";
+
+            // Create the card
+            const card = document.createElement('div');
+            card.className = "bg-white p-4 rounded-lg shadow border border-gray-200";
+            card.innerHTML = `
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">${tip.league}</span>
+                    <span class="text-xs font-semibold px-2 py-1 rounded ${statusColor}">${tip.status}</span>
+                </div>
+                <h3 class="font-bold text-gray-800 mb-1">${tip.match}</h3>
+                <div class="flex justify-between items-center mt-3 pt-3 border-t border-gray-100">
+                    <div class="text-sm">
+                        <span class="text-gray-500">Market:</span> 
+                        <span class="font-semibold">${tip.market}</span>
+                    </div>
+                    <div class="text-sm">
+                        <span class="text-gray-500">Odds:</span> 
+                        <span class="font-bold text-green-600">${tip.odds}</span>
+                    </div>
+                </div>
+            `;
+            feedContainer.appendChild(card);
+        });
+    </script>
+</body>
+</html>
